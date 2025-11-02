@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gekido-X Gang</title>
+<style>
+/* --- Global Styles --- */
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(-45deg, #000000, #330000, #660000, #990000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* --- Header --- */
+header {
+    padding: 20px;
+    background: #1a0000;
+    box-shadow: 0 0 25px red;
+    border-bottom: 2px solid red;
+    position: relative;
+}
+
+/* --- Main Heading Style --- */
+h1 {
+    font-size: 3em;
+    margin: 10px 0;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ff4d4d, #990000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header img {
+    max-width: 300px;
+    margin-top: 20px;
+    border-radius: 15px;
+    border: 2px solid red;
+    transition: transform 0.5s;
+}
+header img:hover { transform: scale(1.05) rotate(-2deg); }
+
+/* --- Sections --- */
+section { padding: 20px; min-height: 70vh; transition: opacity 0.5s ease; }
+
+/* --- Member List --- */
+.members {
+    list-style: none;
+    padding: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.members li {
+    font-size: 1.5em;
+    margin: 5px 0;
+    background: #1a0000;
+    padding: 20px 30px;
+    border-radius: 15px;
+    border: 2px solid red;
+    box-shadow: 0 0 15px #ff0000;
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-width: 180px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideFadeIn 0.5s forwards;
+}
+@keyframes slideFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+.members li:hover {
+    transform: scale(1.1) rotate(-1deg);
+    box-shadow: 0 0 25px #ff4d4d;
+}
+.members li a {
+    color: red;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+}
+.members li a:hover { color: #ff9999; }
+
+/* --- Buttons --- */
+button {
+    background-color: black;
+    color: red;
+    font-size: 1.2em;
+    padding: 12px 25px;
+    border: 2px solid red;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px 0;
+    box-shadow: 0 0 10px red;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background-color: red;
+    color: black;
+    box-shadow: 0 0 25px red, 0 0 50px #ff3333;
+    transform: scale(1.1);
+}
+
+/* --- Info Text --- */
+#infoText {
+    font-size: 1.5em;
+    margin-top: 20px;
+    color: #ff6666;
+    animation: fadeIn 1s ease forwards;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Forms --- */
+#applyForm input, #applyForm select {
+    display: block;
+    margin: 5px auto 15px auto;
+    padding: 10px;
+    width: 220px;
+    border-radius: 5px;
+    border: 1px solid red;
+    background-color: black;
+    color: red;
+}
+#applyForm { display: none; }
+
+/* --- Submitted Applications --- */
+#submittedApps {
+    display: none;
+    min-height: 70vh;
+    padding: 20px;
+}
+#submittedApps h2 {
+    color: red;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+#submittedList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.submittedCard {
+    background: #1a0000;
+    border: 2px solid red;
+    border-radius: 15px;
+    padding: 20px;
+    width: 80%;
+    max-width: 500px;
+    color: #ff6666;
+    box-shadow: 0 0 15px #ff0000;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.submittedCard:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 0 25px red, 0 0 50px #ff4d4d;
+}
+.submittedCard strong { color: red; font-size: 1.2em; }
+
+/* --- Member Detail Buttons Vertical --- */
+#memberButtons {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+}
+#memberButtons button { width: 180px; margin: 10px 0; }
+
+/* --- Members List Bottom Home --- */
+#membersHomeDiv { display:none; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="mainTitle">Gekido-X</h1>
+    <img id="mainImage" src="personal.jpg" alt="Gekido-X Logo">
+    <p id="infoText"></p>
+</header>
+
+<section>
+    <!-- Home Buttons -->
+    <button id="membersBtn" onclick="showAllMembers()">Members</button><br>
+    <button id="applyBtn" onclick="showApplyForm()">Apply</button>
+
+    <!-- Members List -->
+    <ul class="members" id="memberList"></ul>
+
+    <!-- Home button for Members List page -->
+    <div id="membersHomeDiv">
+        <button onclick="goHome()">Home</button>
+    </div>
+
+    <!-- Member Detail Buttons -->
+    <div id="memberButtons">
+        <button id="othersBtn" onclick="showAllMembers()">Others</button>
+        <button id="homeBtn" onclick="goHome()">Home</button>
+    </div>
+
+    <!-- Application Form -->
+    <div id="applyForm">
+        <h2>Application Form</h2>
+        <label for="applicantName">Name:</label>
+        <input type="text" id="applicantName">
+        <label for="ingameName">In-Game Name:</label>
+        <input type="text" id="ingameName">
+        <label for="age">Age:</label>
+        <input type="number" id="age">
+        <label for="activeTime">Active Time:</label>
+        <input type="text" id="activeTime">
+        <label for="device">Mobile or PC:</label>
+        <select id="device">
+            <option>Mobile</option>
+            <option>PC</option>
+        </select>
+        <label for="communication">Communication (Yes/No):</label>
+        <select id="communication">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+        <button onclick="submitApplication()">Submit</button><br>
+        <button onclick="seeSubmittedApplications()">See Submitted Applications</button><br>
+        <button onclick="goHome()">Home</button>
+    </div>
+
+    <!-- Submitted Applications -->
+    <div id="submittedApps">
+        <h2>Submitted Applications</h2>
+        <ul id="submittedList"></ul>
+        <button onclick="goHome()">Home</button>
+    </div>
+</section>
+
+<script>
+const members = [
+    {name: 'Dravus', title: 'Leader', img: 'Dravus.jpg'},
+    {name: 'Zayden', title: 'Co-Leader', img: 'Zayden.jpg'},
+    {name: 'Inzaghi', title: 'Co-Leader', img: 'Inzaghi.jpg'},
+    {name: 'Ittachi', title: 'Co-Leader', img: 'Ittachi.jpg'},
+    {name: 'Leon', title: 'Manager', img: 'Leon.jpg'},
+    {name: 'Nik', title: 'Manager', img: 'Nik.jpg'},
+    {name: 'Charlie', title: '', img: ''} 
+];
+
+let submittedApplications = [];
+const memberList = document.getElementById('memberList');
+const membersBtn = document.getElementById('membersBtn');
+const applyBtn = document.getElementById('applyBtn');
+const applyForm = document.getElementById('applyForm');
+const mainTitle = document.getElementById('mainTitle');
+const mainImage = document.getElementById('mainImage');
+const infoText = document.getElementById('infoText');
+const submittedAppsDiv = document.getElementById('submittedApps');
+const submittedList = document.getElementById('submittedList');
+const memberButtonsDiv = document.getElementById('memberButtons');
+const membersHomeDiv = document.getElementById('membersHomeDiv');
+
+function showAllMembers() {
+    memberList.innerHTML = '';
+    members.forEach((m,i)=>{
+        const li = document.createElement('li');
+        li.style.animationDelay = `${i*0.1}s`;
+        if(m.name==='Charlie') li.textContent='Charlie';
+        else { const a=document.createElement('a'); a.textContent=m.name; a.onclick=()=>showMember(m); li.appendChild(a);}
+        memberList.appendChild(li);
+    });
+    memberList.style.display='flex';
+    membersBtn.style.display='none';
+    applyBtn.style.display='none';
+    memberButtonsDiv.style.display='none';
+    submittedAppsDiv.style.display='none';
+    mainTitle.innerText='Members';
+    mainImage.src='personal.jpg';
+    infoText.innerText='';
+    membersHomeDiv.style.display='block';
+}
+
+function showMember(member){
+    mainTitle.innerText=member.title||member.name;
+    mainImage.src=member.img||'personal.jpg';
+    infoText.innerText=member.title?`${member.name} is the ${member.title}.`:'' ;
+    memberList.style.display='none';
+    membersBtn.style.display='none';
+    applyBtn.style.display='none';
+    applyForm.style.display='none';
+    submittedAppsDiv.style.display='none';
+    memberButtonsDiv.style.display='flex';
+    membersHomeDiv.style.display='none';
+}
+
+function showApplyForm(){
+    memberList.style.display='none';
+    submittedAppsDiv.style.display='none';
+    memberButtonsDiv.style.display='none';
+    membersHomeDiv.style.display='none';
+    membersBtn.style.display='none';
+    applyBtn.style.display='none';
+    applyForm.style.display='block';
+    mainTitle.innerText='Application Form';
+    mainImage.src='personal.jpg';
+    infoText.innerText='';
+}
+
+function submitApplication(){
+    const name=document.getElementById('applicantName').value.trim();
+    const ingameName=document.getElementById('ingameName').value.trim();
+    const age=document.getElementById('age').value.trim();
+    const activeTime=document.getElementById('activeTime').value.trim();
+    const device=document.getElementById('device').value;
+    const communication=document.getElementById('communication').value;
+
+    if(!name||!ingameName||!age||!activeTime){ alert("Please fill out all fields!"); return; }
+
+    submittedApplications.push({name,ingameName,age,activeTime,device,communication});
+    alert("Application Submitted!");
+    document.getElementById('applicantName').value='';
+    document.getElementById('ingameName').value='';
+    document.getElementById('age').value='';
+    document.getElementById('activeTime').value='';
+    document.getElementById('device').value='Mobile';
+    document.getElementById('communication').value='Yes';
+}
+
+function seeSubmittedApplications(){
+    if(submittedApplications.length===0){ alert('No submitted applications!'); return; }
+
+    memberList.style.display='none';
+    applyForm.style.display='none';
+    membersBtn.style.display='none';
+    applyBtn.style.display='none';
+    memberButtonsDiv.style.display='none';
+    membersHomeDiv.style.display='none';
+
+    submittedList.innerHTML='';
+    submittedApplications.forEach((app,index)=>{
+        const div=document.createElement('div');
+        div.className='submittedCard';
+        div.innerHTML=`<strong>${index+1}. ${app.name}</strong>
+        <br>In-Game Name: ${app.ingameName}
+        <br>Age: ${app.age}
+        <br>Active Time: ${app.activeTime}
+        <br>Device: ${app.device}
+        <br>Communication: ${app.communication}`;
+        submittedList.appendChild(div);
+    });
+    submittedAppsDiv.style.display='block';
+    mainTitle.innerText='Submitted Applications';
+    mainImage.src='personal.jpg';
+    infoText.innerText='';
+}
+
+function goHome(){
+    mainTitle.innerText='Gekido-X';
+    mainImage.src='personal.jpg';
+    infoText.innerText='';
+    memberList.style.display='none';
+    applyForm.style.display='none';
+    submittedAppsDiv.style.display='none';
+    membersBtn.style.display='inline-block';
+    applyBtn.style.display='inline-block';
+    memberButtonsDiv.style.display='none';
+    membersHomeDiv.style.display='none';
+}
+</script>
+</body>
+</html>
